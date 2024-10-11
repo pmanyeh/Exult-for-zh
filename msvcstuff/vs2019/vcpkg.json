@@ -8,6 +8,8 @@
     "zlib",
     "libogg",
     "libvorbis",
-    "libmt32emu"
+    "libmt32emu",
+    "fluidsynth",
+    "dirent"
   ]
 }
