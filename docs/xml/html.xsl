@@ -184,7 +184,7 @@
 								</p>
 								<hr />
 								<p> The latest version of this document can be found
-									<a href="https://exult.info/faq.php">here</a>
+									<a href="https://exult.info/faq.html">here</a>
 								</p>
 								<br />
 								<!-- BEGIN TOC -->
@@ -225,7 +225,7 @@
 								</p>
 								<hr />
 								<p> The latest version of this document can be found
-									<a href="https://exult.info/docs.php">here</a>
+									<a href="https://exult.info/docs.html">here</a>
 								</p>
 								<br />
 								<!-- BEGIN TOC -->
@@ -266,7 +266,7 @@
 								</p>
 								<hr />
 								<p> The latest version of this document can be found
-									<a href="https://exult.info/studio.php">here</a>
+									<a href="https://exult.info/studio.html">here</a>
 								</p>
 								<br />
 								<!-- BEGIN TOC -->
