@@ -1,70 +1,63 @@
-# Badges
+# Exult for zh — 《創世紀 7》繁體中文化整合版
 
+以開源引擎 [Exult](https://exult.info/) 為基礎，為《創世紀 7：黑月之門》（Ultima VII: The Black Gate）與《創世紀 7 第二部：巨蛇之島》（Ultima VII Part 2: Serpent Isle）加入完整的繁體中文支援，讓玩家能以中文暢玩這兩部經典 RPG。
 
-[![Chat on IRC][irc-badge]][irc-url]
+> 本專案不包含遊戲本體資料。遊玩前請先準備正版《創世紀 7》遊戲檔案（STATIC 資料夾）。
 
-[![License: GPL v2][gpl-badge]][gpl-url]
+## 功能特色
 
-[![CodeFactor Grade][codefactor-badge]][codefactor-url]
-[![CodeQL][codeql-badge]][codeql-url]
+- **雙部曲繁體中文化**：黑月之門與巨蛇之島的對話腳本、物品名稱、法術書、系統訊息全面中文化，開箱即用。
+- **中／英文動態切換**：在遊戲內選單（SETUP → Game Display → Language）即可即時切換中英文本，無需手動替換檔案、無需重新啟動。
+- **中文設定選單（Chinese Setup）**：遊戲內即時預覽調整字型、陰影、行距等中文顯示設定，支援自動掃描 TTF 字型。詳見 [README_Chinese_Setup.md](README_Chinese_Setup.md) 與 [README_Chinese_Config.md](README_Chinese_Config.md)。
+- **翻譯術直接渲染**：施放翻譯術或閱讀招牌、碑文時，盧恩／蛇行文字的翻譯結果直接渲染在原本的標牌與卷軸上。
+- **原生 K 鍵（鎖匙圈）支援**：無需額外安裝 MOD。
+- **介面中文化**：中文化 Logo、「開啟新旅程」介面等。
 
-[![CI Android][android-badge]][android-url]
-[![CI FreeBSD][freebsd-badge]][freebsd-url]
-[![CI iOS][ios-badge]][ios-url]
-[![CI Mac OS X][macosx-badge]][macosx-url]
-[![CI OmniOS][omnios-badge]][omnios-url]
-[![CI Ubuntu][ubuntu-badge]][ubuntu-url]
-[![CI Windows MinGW][win-mingw-badge]][win-mingw-url]
-[![CI Windows MSVC][win-msvc-badge]][win-msvc-url]
+## 下載與安裝
 
-[![Coverity Scan Analysis][cov-analysis-badge]][cov-analysis-url]
-[![Coverity Scan Results][cov-results-badge]][cov-results-url]
+- **整合包（推薦）**：至 [Releases](https://github.com/pmanyeh/Exult-for-zh/releases) 下載最新版（目前為 v1.6.4，提供 PC／Mac 可攜版）。
+  - 新玩家：將兩個遊戲的 `STATIC` 資料夾整個複製到對應的 `Ultima_7` 與 `Ultima_7_SI` 資料夾即可開玩。
+  - 舊玩家更新：解壓縮並完全覆蓋先前檔案（含 `Exult.cfg`），進遊戲後重新調整顯示設定即可，存檔不受影響。
+- **只更新腳本**：黑月之門與巨蛇之島的腳本（USECODE）另有獨立 Release，見下方「專案組成」。
 
-[![snapshots][snapshots-badge]][snapshots-url]
-[![Latest snapshot][snapshot-release-badge]][snapshots-release-url]
+## 專案組成
 
-## What is Exult?
+本專案由三個 Repo 組成，文本與引擎分開維護，以便共筆協作翻譯：
 
-----
+| Repo | 內容 |
+|---|---|
+| [Exult-for-zh](https://github.com/pmanyeh/Exult-for-zh)（本 Repo） | 引擎：Exult 的中文化修改（中文渲染、語言切換、設定選單等）與整合包發布 |
+| [Ultima7-BG-zh-TW](https://github.com/pmanyeh/Ultima7-BG-zh-TW) | 黑月之門繁體中文腳本（文本正式來源） |
+| [Ultima7-SI-zh-TW](https://github.com/pmanyeh/Ultima7-SI-zh-TW) | 巨蛇之島繁體中文腳本（文本正式來源） |
 
-Ultima VII an RPG from the early 1990's, still has a huge following. But, being a DOS game with a very nonstandard memory manager, it is difficult to run it on the latest computers. Exult is a project to create an Ultima VII game engine that runs on modern operating systems, capable of using the data and graphics files that come with the game.
+發佈用 `USECODE` 由腳本 Repo 的 `zh_scripts` 以 `ucc -o USECODE main.es` 編譯產出。本 Repo `tools/ucxt/output/` 是拆分前的工作輸出區，定位說明見該目錄的 README。
 
-Exult is written in C++ and runs on, at least, Linux, macOS and Windows using the SDL library to make porting to other platforms relatively easy. The current version supports all of "Ultima VII: The Black Gate" and "Ultima VII Part 2: Serpent Isle", allowing you to finish both games. This is only possible due to the work done by other fans who have decoded the various Ultima VII data files, especially Gary Thompson, Maxim Shatskih, Jakob Schonberg, and Wouter Dijkslag.
+## 文件
 
-Exult aims to let those people who own Ultima VII (copyright 1993) play the game on modern hardware, in as close to (or perhaps even surpassing) its original splendor as is possible. You need to own "Ultima VII: The Black Gate" and/or "Ultima VII Part 2: Serpent Isle" and optionally the add-ons (not required to run) in order to use Exult, and we encourage you to buy a legal copy.
+- 中文設定選單說明：[README_Chinese_Setup.md](README_Chinese_Setup.md)
+- 字型進階設定指南：[README_Chinese_Config.md](README_Chinese_Config.md)
+- v1.6 變更說明：[Exult_for_zh v1.6變更說明.md](Exult_for_zh%20v1.6%E8%AE%8A%E6%9B%B4%E8%AA%AA%E6%98%8E.md)
+- 上游 Exult 文件：[README](README)、[INSTALL](INSTALL)、官方網站 <https://exult.info/docs.html>
+- 建置指南：[Exult_VS_Build_Guide.md](Exult_VS_Build_Guide.md)（Visual Studio）、[README.windows](README.windows)、[README.macOS](README.macOS)
 
-For more information, either consult the README file on the repository, or view its HTML version [here](https://exult.info/docs.html).
+## 參與與回報
 
-[irc-badge]:            https://img.shields.io/badge/web.libera.chat-%23exult-blue?logo=LiveChat&logoColor=white
-[gpl-badge]:            https://img.shields.io/github/license/exult/exult?label=License&logo=GNU&logoColor=white
-[codefactor-badge]:     https://img.shields.io/codefactor/grade/github/exult/exult?label=codefactor&logo=codefactor&logoColor=white
-[codeql-badge]:         https://img.shields.io/github/actions/workflow/status/exult/exult/codeql.yml?label=CodeQL&logo=github&logoColor=white
-[android-badge]:        https://img.shields.io/github/actions/workflow/status/exult/exult/ci-android.yml?label=CI%20Android&logo=Android&logoColor=white
-[freebsd-badge]:        https://img.shields.io/github/actions/workflow/status/exult/exult/ci-freebsd.yml?label=CI%20FreeBSD&logo=freebsd&logoColor=white
-[ios-badge]:            https://img.shields.io/github/actions/workflow/status/exult/exult/ci-ios.yml?label=CI%20iOS&logo=iOS&logoColor=white
-[macosx-badge]:         https://img.shields.io/github/actions/workflow/status/exult/exult/ci-macos.yml?label=CI%20Mac%20OS%20X&logo=Apple&logoColor=white
-[ubuntu-badge]:         https://img.shields.io/github/actions/workflow/status/exult/exult/ci-linux.yml?label=CI%20Ubuntu&logo=Ubuntu&logoColor=white
-[win-mingw-badge]:      https://img.shields.io/github/actions/workflow/status/exult/exult/ci-windows.yml?label=CI%20Windows%2FMinGW&logo=Windows&logoColor=white
-[win-msvc-badge]:       https://img.shields.io/github/actions/workflow/status/exult/exult/ci-msvc.yml?label=CI%20Windows%2FMSVC&logo=Windows&logoColor=white
-[omnios-badge]:         https://img.shields.io/github/actions/workflow/status/exult/exult/ci-omnios.yml?label=CI%20OmniOS&logoColor=white&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIj48ZyBzdHlsZT0iZmlsbDojZmZmIj48cGF0aCBkPSJNMzE2LjcwOCA1MDcuOTIxYy0zNC40ODItNi4yODQtNTQuMzM1LTEzLjg0Ni03OC40NDMtMjkuODc4LTE0LjU1LTkuNjc2LTMyLjc0LTI2LjkxNy00Mi44NjYtNDAuNjMzLTIyLjI1My0zMC4xNC0zMy41MjQtNjcuODQxLTMxLjg1Ni0xMDYuNTU3IDEuOS00NC4xMDQgMTcuNzY3LTc5Ljk1MyA0OS4xODEtMTExLjEyIDI0LjktMjQuNzA0IDUzLjAyLTQwLjA0IDg4LjUzLTQ4LjI4MiAxNC44OC0zLjQ1NCA0Ny43OTctNC4zIDYzLjc5NS0xLjY0IDcwLjY2NyAxMS43NTIgMTI2LjI1OCA2MS42NSAxNDIuMzYgMTI3Ljc4IDUuOTUgMjQuNDM3IDYuMzUgNTEuMjggMS4xNDIgNzYuNTk4LTEzLjIwNiA2NC4xOTctNjUuMzU4IDExNS4yNjUtMTMzLjg4NCAxMzEuMTAxLTcuNzIzIDEuNzg1LTE1LjQ5IDIuNDQyLTMyLjU3NCAyLjc1Ni0xMi4zMzguMjI3LTIzLjc2Mi4xNzEtMjUuMzg1LS4xMjV6bTQ2LjYzNy03NS4wMTFjMTYuNTkyLTQuNTMzIDMyLjk2My0xNS4yODMgNDQuMzItMjkuMTAzIDYuOTM2LTguNDQyIDE1LjUzNC0yNS4yNyAxOC4xNTItMzUuNTMgNi42MzctMjYuMDEgNC4yNC01NC41MDEtNi40MTktNzYuMjgyLTE3LjkzLTM2LjYzOC01My4xMjgtNTUuOTktOTMuMDUzLTUxLjE2My00MS42NDggNS4wMzYtNzMuNTc5IDM3Ljg5My03OS4zOSA4MS42OTItMS43NzIgMTMuMzU1LS43MzggMzIuMjc2IDIuNDM3IDQ0LjYyIDguOTQzIDM0Ljc2NiAzNC42MjMgNTkuODg3IDY4LjQ5NyA2Ny4wMDIgMTAuMDQ3IDIuMTEgMzUuNzY1IDEuNDEgNDUuNDU2LTEuMjM2eiIgc3R5bGU9ImRpc3BsYXk6aW5saW5lO2ZpbGw6I2ZmZjtzdHJva2Utd2lkdGg6MS4xNzc0MyIgdHJhbnNmb3JtPSJtYXRyaXgoMS4wMDQgMCAwIDEuMDE1IC0yLjE0NCAtMy45MSkiLz48cGF0aCBkPSJNMTQzLjE0NyAzOTYuMzk5Yy0yNi4zNzEtOC43MDgtNTQuNTUtMjQuODIyLTc1Ljg2NC00My4zODZDMzYuMDQ4IDMyNS44MSAxNC4wOTkgMjg3Ljk4OCA0Ljc4NiAyNDUuMzJjLTIuMy0xMC41NC0yLjYzLTE1LjUzLTIuNjUtNDAuMjE0LS4wMi0yNS4wMTIuMjgtMjkuNTY3IDIuNjcyLTQwLjUxIDcuMTg1LTMyLjg3NiAxOS43MzUtNTkuMzIgMzkuOTUyLTg0LjE4NCAzMy4wODMtNDAuNjg2IDgwLjQ5Ny02Ny4xOCAxMzQuMzEzLTc1LjA0OCAxNy45NzItMi42MjggNTIuOTk3LTEuNzEgNjkuNDY3IDEuODIzIDI3Ljg3NiA1Ljk3NyA1OS41NiAxOS42NTQgODEuMDYxIDM0Ljk5MiAzMS4yNTQgMjIuMjk1IDU2Ljg2IDU0LjM2NiA3MC4yMjcgODcuOTU2IDQuMjQ2IDEwLjY2OSAxMC45NzMgMzQuMDYgMTAuMDQ3IDM0LjkzNS0uMjY2LjI1LTUuNzk2LTEuMzAyLTEyLjI5LTMuNDUtMjEuMzYyLTcuMDY5LTQ2LjYxMi0xMC43MjMtNjYuMjcyLTkuNTkxbC0xMC43NzkuNjItNC44ODQtOS44MDJjLTYuMzEyLTEyLjY2Ny0xNi4zODktMjYuMDUzLTI3LjM4Mi0zNi4zNzMtMjEuNTU1LTIwLjIzNS00NC4yOTEtMjkuNjUtNzQuNDYtMzAuODMzLTM4LjEyNS0xLjQ5Ni02Ni43NSA5LjYwNC05MS44NjggMzUuNjI0LTE1LjYwMiAxNi4xNjItMjUuNjg0IDMzLjc0NC0zMS4yODUgNTQuNTU2LTkuMzc0IDM0LjgzOC01LjgwMyA3My44MzggOS41MDYgMTAzLjgwNyA5LjAwNiAxNy42MyAyNC41NDggMzUuMjU0IDM5Ljc4MiA0NS4xMDhsNy45MjcgNS4xMjl2MTguNTMyYzAgMTkuNzEyIDIuNDUgMzguMDY3IDcuMDQ4IDUyLjgxNyAyLjY0MSA4LjQ3MiAyLjc5NSA5LjQyIDEuNTEyIDkuMzM2LS40ODctLjAzMi02LjQ2NC0xLjktMTMuMjgzLTQuMTUxem0xMzMuMTc0LTcuMjIzYy00LjY0MS02Ljk3NS04Ljc0MS0xNS41MDQtMTAuODczLTIyLjYyLTIuNjc0LTguOTIxLTQuMjkzLTI1LjkyNS0zLjQzMy0zNi4wNWwuNzE4LTguNDU1IDcuNzM1LTQuNDZjMTYuNjM2LTkuNTkzIDM3LjM2MS0zMy4wMjEgNDYuNjk3LTUyLjc4NyAzLjk2OS04LjQwMyA0LjUzMi04LjYzIDIxLjIzOC04LjYwNCAxMi43NjguMDIgMjMuMDIgMi4yMSAzMi4zOTkgNi45MTkgOC4xODUgNC4xMDkgMTguNTUgMTIuMjk3IDIzLjEzNyAxOC4yNzdsMy4zMjYgNC4zMzctMi4xODMgNC44OTJjLTE3LjU1IDM5LjM0LTU0LjQ2MiA3NS41MjgtOTcuOTI5IDk2LjAxLTE2LjkyNyA3Ljk3Ni0xNy4xOTQgOC4wMDktMjAuODMyIDIuNTQxeiIgc3R5bGU9ImRpc3BsYXk6aW5saW5lO2ZpbGw6I2ZmZjtzdHJva2Utd2lkdGg6MS4xNzc0MyIgdHJhbnNmb3JtPSJtYXRyaXgoMS4wMDQgMCAwIDEuMDE1IC0yLjE0NCAtMy45MSkiLz48L2c+PC9zdmc+
-[cov-analysis-badge]:   https://img.shields.io/github/actions/workflow/status/exult/exult/coverity-scan.yml?label=Coverity%20Scan%20Analysis&logoColor=white&logo=data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjU2IDI1MiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMjYuOTUgMTA5LjA4bC0zLjUyLTkuNDUgMzcuOTYgNzAuODloLjg1bDQ3LjMzLTExOC4xM2MuODMtMi41NiA4LjI2LTIxLjc0IDguNTEtMzAuMi42My0yMS44NC0xNC4xLTIzLjgxLTI5Ljc3LTE5LjM5QzM2Ljg3IDE5LjQ2LS4yNCA2Ny44My4wMSAxMjQuNzhjLjIgNTIuOTcgMzIuNjQgOTguMjQgNzguNjUgMTE3LjM4TDI2Ljk1IDEwOS4wOE0xNzQuMzMgNS40OGMtNi4zMiAxMi43LTEzLjEgMjYuMzctMjEuNjggNDguMDhMNzkuMjIgMjQyLjM5YzE1LjA5IDYuMiAzMS42MyA5LjYgNDguOTYgOS41MiA3MC41LS4yNyAxMjcuNDItNTcuNjcgMTI3LjEzLTEyOC4xOC0uMjItNTMuODMtMzMuNzYtOTkuNy04MC45OC0xMTguMjYiIGZpbGw9IiNmZmYiLz48L3N2Zz4=
-[cov-results-badge]:    https://img.shields.io/coverity/scan/10872?label=Coverity%20Scan%20Results&logoColor=white&logo=data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjU2IDI1MiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMjYuOTUgMTA5LjA4bC0zLjUyLTkuNDUgMzcuOTYgNzAuODloLjg1bDQ3LjMzLTExOC4xM2MuODMtMi41NiA4LjI2LTIxLjc0IDguNTEtMzAuMi42My0yMS44NC0xNC4xLTIzLjgxLTI5Ljc3LTE5LjM5QzM2Ljg3IDE5LjQ2LS4yNCA2Ny44My4wMSAxMjQuNzhjLjIgNTIuOTcgMzIuNjQgOTguMjQgNzguNjUgMTE3LjM4TDI2Ljk1IDEwOS4wOE0xNzQuMzMgNS40OGMtNi4zMiAxMi43LTEzLjEgMjYuMzctMjEuNjggNDguMDhMNzkuMjIgMjQyLjM5YzE1LjA5IDYuMiAzMS42MyA5LjYgNDguOTYgOS41MiA3MC41LS4yNyAxMjcuNDItNTcuNjcgMTI3LjEzLTEyOC4xOC0uMjItNTMuODMtMzMuNzYtOTkuNy04MC45OC0xMTguMjYiIGZpbGw9IiNmZmYiLz48L3N2Zz4=
-[snapshots-badge]:      https://github.com/exult/exult/actions/workflows/snapshots.yml/badge.svg
-[snapshot-release-badge]:  https://img.shields.io/github/release-date-pre/exult/exult?display_date=published_at&label=Latest%20snapshot%20for%20Windows%20and%20Android
+- 譯文修正與共筆：請至對應的腳本 Repo（BG／SI）提出。
+- 引擎問題與整合包回報：歡迎在本 Repo 開 Issue。
+- 玩家回報是讓這個專案變好的重要來源（例如 v1.6.4 修正的六分儀經緯數字對調，即由玩家回報發現）。
 
-[irc-url]:              https://web.libera.chat/#exult
-[gpl-url]:              https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html
-[codefactor-url]:       https://www.codefactor.io/repository/github/exult/exult
-[codeql-url]:           https://github.com/exult/exult/actions/workflows/codeql.yml
-[android-url]:          https://github.com/exult/exult/actions/workflows/ci-android.yml
-[freebsd-url]:          https://github.com/exult/exult/actions/workflows/ci-freebsd.yml
-[ios-url]:              https://github.com/exult/exult/actions/workflows/ci-ios.yml
-[macosx-url]:           https://github.com/exult/exult/actions/workflows/ci-macos.yml
-[omnios-url]:           https://github.com/exult/exult/actions/workflows/ci-omnios.yml
-[ubuntu-url]:           https://github.com/exult/exult/actions/workflows/ci-linux.yml
-[win-mingw-url]:        https://github.com/exult/exult/actions/workflows/ci-windows.yml
-[win-msvc-url]:         https://github.com/exult/exult/actions/workflows/ci-msvc.yml
-[cov-analysis-url]:     https://github.com/exult/exult/actions/workflows/coverity-scan.yml
-[cov-results-url]:      https://scan.coverity.com/projects/exult-exult
-[snapshots-url]:        https://github.com/exult/exult/actions/workflows/snapshots.yml
-[snapshots-release-url]:    https://github.com/exult/exult/releases?q=prerelease%3Atrue
+## 致謝
+
+- 上游 [Exult](https://exult.info/) 團隊與所有貢獻者，本專案站在他們的引擎之上。
+- **Joe Wu**：提供中／英文動態切換的思路與建議。
+- **建銘**：中文化 Logo 與「開啟新旅程」介面協助。
+- **Herroyuihk Wu**：回報六分儀經緯數字對調問題（v1.6.4 已修正）。
+- 所有回報問題與提供意見的玩家。
+
+## 授權
+
+本專案程式碼沿用上游 Exult 的授權：GNU General Public License v2（見 [COPYING](COPYING)）。《創世紀 7》（Ultima VII）為其權利人的商標與著作，本專案不散布遊戲資料，僅提供引擎修改與中文化腳本。
+
+## 關於上游
+
+Exult 是讓《創世紀 7》能在現代作業系統上遊玩的開源引擎（C++／SDL，支援 Linux、macOS、Windows 等平台），完整支援黑月之門與巨蛇之島。本 Repo 是其繁體中文化分支；上游的原始說明與文件保留於本 Repo 的 [README](README) 與 [INSTALL](INSTALL) 等檔案，最新資訊見 <https://exult.info/>。
